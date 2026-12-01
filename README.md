@@ -78,9 +78,10 @@ See the live app in action at **https://text.oriz.in**.
 ## Quick start
 
 ```bash
-npm install --legacy-peer-deps
+npm ci --legacy-peer-deps
 npm run dev       # local dev server
 npm run test      # vitest — pure transform logic
+npm run check     # Astro and TypeScript diagnostics
 npm run build     # static build → dist/
 npm run deploy    # build + wrangler pages deploy (Cloudflare Pages)
 ```
