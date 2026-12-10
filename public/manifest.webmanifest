@@ -1,0 +1,35 @@
+{
+  "id": "/text/",
+  "name": "Oriz Text",
+  "short_name": "Oriz Text",
+  "description": "Free browser-only text tools: counters, readability, case, diff, Markdown, Indian script transliteration, speech and optional AI writing help.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "/text/",
+  "scope": "/text/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
+  "categories": ["productivity", "utilities", "education"],
+  "icons": [
+    {
+      "src": "/text/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/text/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/text/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

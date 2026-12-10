@@ -1,9 +1,15 @@
-import { defineConfig } from 'vitest/config'
+import { resolve } from 'node:path';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  test: {
-    globals: true,
-    environment: 'node',
-    include: ['src/**/*.test.ts'],
+  resolve: {
+    alias: {
+      '@': resolve(process.cwd()),
+    },
   },
-})
+  test: {
+    include: ['tests/unit/**/*.test.ts'],
+    exclude: ['tests/e2e/**', 'node_modules/**', 'out/**', '.next/**'],
+    environment: 'node',
+  },
+});
