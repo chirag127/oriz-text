@@ -76,6 +76,7 @@ export function TranslateTool() {
         <Output label="Translation (on-device)" text={chromeResult} filename="translation.txt" rows={6} />
       )}
       <AiBox
+        feature="translate"
         label={`Translate to ${toName} with AI`}
         instruction={`Translate the user's text into ${toName}. Keep meaning, tone and formatting. Output only the translation.`}
         input={text}

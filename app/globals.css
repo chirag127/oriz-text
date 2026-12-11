@@ -147,8 +147,6 @@
 .md-preview th, .md-preview td { border: 1px solid var(--border); padding: 0.375rem 0.625rem; text-align: left; }
 .tts-current { background: color-mix(in oklch, var(--primary) 18%, transparent); border-radius: 3px; }
 
-/* Kit workarounds (reported to the oriz-kit owners):
-   1. The header search button's aria-label omits the visible "Ctrl K" hint (axe label-content-name-mismatch).
-   2. Disabled AI provider rows use opacity-70, which drops muted text below 4.5:1 contrast. */
-.oriz-shell header search kbd { display: none !important; }
+/* Kit workaround (reported to the oriz-kit owners): disabled AI provider rows use opacity-70,
+   which drops muted text below 4.5:1 contrast. */
 .oriz-shell li[data-provider] { opacity: 1 !important; }

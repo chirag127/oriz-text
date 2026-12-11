@@ -55,6 +55,7 @@ export function WritingAssistantTool() {
       </div>
       <TextField label="Topic or brief" value={topic} onChange={setTopic} rows={3} testId="writer-topic" />
       <AiBox
+        feature="draft"
         label="Write a draft"
         instruction={buildDraftInstruction({ genre, topic, style: styleLabel, tone, length })}
         input={topic}
@@ -80,6 +81,7 @@ export function WritingAssistantTool() {
           placeholder="add a closing tip"
         />
         <AiBox
+          feature="continue-writing"
           label="Continue with AI"
           instruction={buildContinueInstruction(direction)}
           input={draft.slice(-4000)}

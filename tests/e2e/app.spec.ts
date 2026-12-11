@@ -148,6 +148,19 @@ test('AI button asks for consent once before sending', async ({ page }) => {
   await expect(page.getByRole('dialog')).toContainText('Use AI features?');
 });
 
+test('settings page hydrates cleanly when local AI usage is stored', async ({ page }) => {
+  await page.goto('/text/settings/');
+  await page.evaluate(() => {
+    const day = new Date();
+    const key = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+    localStorage.setItem('oz-ai:usage', JSON.stringify({ [key]: { pollinations: 1, g4f: 1 } }));
+  });
+  const errors = trackErrors(page);
+  await page.reload();
+  await expect(page.locator('li[data-provider="pollinations"] [data-usage]')).toContainText('1');
+  expect(errors).toEqual([]);
+});
+
 test('sidebar link navigates between tools', async ({ page }) => {
   await page.goto('/text/');
   await page.locator('[data-slot="site-sidebar"]').getByRole('link', { name: 'Case converter' }).click();

@@ -78,6 +78,7 @@ export function NameGeneratorTool() {
         ))}
       </ul>
       <AiBox
+        feature="names"
         label="More names with AI"
         instruction={`Suggest 15 short, original ${kind} names with a ${vibe} feel for the keywords given by the user. One name per line, with a 5 to 8 word reason after a dash. No numbering.`}
         input={kw.join(', ')}

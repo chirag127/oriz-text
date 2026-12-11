@@ -61,6 +61,7 @@ export function SummarizerTool() {
       )}
       {chromeOut && <Output label="Chrome summary" text={chromeOut} filename="summary-chrome.txt" rows={5} />}
       <AiBox
+        feature="summarize"
         label="Summarize with AI"
         instruction="Summarize the user's text in 3 to 5 short bullet points in plain English. Keep names, numbers and dates exact. Output only the bullets."
         input={text}

@@ -35,6 +35,7 @@ export function RewriterTool() {
         />
       </div>
       <AiBox
+        feature="rewrite"
         label="Rewrite with AI"
         instruction={`${buildRewriteInstruction(mode, tone || undefined)} Output only the rewritten text.`}
         input={text}

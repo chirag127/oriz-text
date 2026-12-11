@@ -20,4 +20,4 @@ Merged features from `oriz-text`, `oriz-case`, `oriz-md`, `oriz-tts`, `oriz-name
 - Readability: `syllable`, `flesch`, `flesch-kincaid`, `gunning-fog`, `smog-formula`, `coleman-liau`, `automated-readability` (all MIT, deterministic).
 - Language detection: `franc-min` 6.2.0 (MIT) offline + `chromeDetectLanguage` on-device.
 - Indian scripts: `@indic-transliteration/sanscript` 1.3.5 (MIT), isolated in `lib/text/transliterate.ts`.
-- AI: `@chirag127/oz-ai` 2.0.0 + `@chirag127/ai-settings` 0.1.0, strictly client-side, consent once per device, no ads on AI tool pages.
+- AI: `@chirag127/oz-ai` 3.0.0 + `@chirag127/ai-settings` 0.2.0, strictly client-side, consent once per device, per-feature privacy floors (`no-log` for Summarizer, Rewriter, Translate and Continue writing), no ads on AI tool pages.

@@ -1,13 +1,16 @@
 'use client';
 
-import { AiAssist } from '@chirag127/ai-settings';
+import { AiAssist, privacyFor, useAiSettings } from '@chirag127/ai-settings';
 import { AI_THIRD_PARTY_NOTICE } from '@chirag127/oz-ai';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Actions, CopyButton, TextField } from '@/components/tools/shared';
-import { useTextAiClient } from './useTextAi';
+import { type TextAiFeatureId, textAiFeature } from './features';
+import { getAiStore, useTextAiClient } from './useTextAi';
 
 interface AiBoxProps {
+  /** Which AI feature this is (see components/ai/features.ts). Sets the privacy floor. */
+  readonly feature: TextAiFeatureId;
   /** System instruction sent with the input text. */
   readonly instruction: string;
   /** Text sent to the AI. */
@@ -23,6 +26,7 @@ interface AiBoxProps {
  * No ads are shown near this panel.
  */
 export function AiBox({
+  feature,
   instruction,
   input,
   label = 'Ask AI',
@@ -31,16 +35,24 @@ export function AiBox({
   testId,
 }: AiBoxProps) {
   const client = useTextAiClient();
+  const settings = useAiSettings(getAiStore());
+  const privacy = privacyFor(settings, feature, textAiFeature(feature).floor);
   const [result, setResult] = useState('');
 
   return (
-    <div className="grid gap-3 rounded-lg border border-dashed p-4" data-testid={testId}>
+    <div
+      className="grid gap-3 rounded-lg border border-dashed p-4"
+      data-testid={testId}
+      data-ai-feature={feature}
+      data-ai-privacy={privacy}
+    >
       <Actions>
         <AiAssist
           client={client}
           instruction={instruction}
           value={input}
           label={label}
+          privacy={privacy}
           disabled={!input.trim()}
           onFill={(text) => {
             setResult(text);

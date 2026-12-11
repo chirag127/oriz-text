@@ -27,6 +27,7 @@ export function HeadlineIdeasTool() {
         ))}
       </ul>
       <AiBox
+        feature="headline"
         label="More headline ideas with AI"
         instruction="Write 10 honest, specific headline ideas for an article on the user's topic. Under 60 characters each. One per line, no numbering, no quotes, no clickbait."
         input={topic}
